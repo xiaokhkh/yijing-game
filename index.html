@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周易算卦</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 - 选择占卜方式 -->
+        <div id="home-screen" class="screen active">
+            <h1 class="title">☯️ 周易算卦 ☯️</h1>
+            <p class="subtitle">选择你的占卜方式</p>
+            <div class="divination-options">
+                <button class="divination-btn" data-type="single">
+                    <span class="icon">☰</span>
+                    <span class="name">单卦占卜</span>
+                    <span class="desc">随机一卦 · 快速指引</span>
+                </button>
+                <button class="divination-btn" data-type="trigram">
+                    <span class="icon">☰☷☳</span>
+                    <span class="name">八卦占卜</span>
+                    <span class="desc">三爻成卦 · 对应八卦</span>
+                </button>
+                <button class="divination-btn" data-type="hexagram">
+                    <span class="icon">䷀</span>
+                    <span class="name">六十四卦占卜</span>
+                    <span class="desc">六爻成卦 · 完整解读</span>
+                </button>
+            </div>
+            <div class="mystical-bg"></div>
+        </div>
+
+        <!-- 演卦界面 -->
+        <div id="divination-screen" class="screen">
+            <h2 class="draw-title">☯️ 心诚则灵，点击演卦</h2>
+            <div id="yarrow-stalks" class="yarrow-stalks">
+                <!-- 蓍草演卦动画区域 -->
+            </div>
+            <div id="lines-display" class="lines-display">
+                <!-- 爻线显示区域 -->
+            </div>
+            <p class="remaining">还需演卦: <span id="remaining-count">0</span> 次</p>
+        </div>
+
+        <!-- 解卦界面 -->
+        <div id="result-screen" class="screen">
+            <h2 class="result-title">你的卦象</h2>
+            <div id="hexagram-display" class="hexagram-display">
+                <!-- 卦象显示区域 -->
+            </div>
+            <div id="analysis-section" class="analysis-section">
+                <div class="ai-input-box">
+                    <p class="ai-hint">💭 输入你的问题，AI为你解卦...</p>
+                    <textarea id="user-question" placeholder="例如：我想问事业运势..."></textarea>
+                    <button id="ai-analyze-btn" class="ai-btn">🔮 AI解卦</button>
+                </div>
+                <div id="ai-result" class="ai-result hidden"></div>
+                <button id="share-btn" class="share-btn hidden">📤 分享我的卦象</button>
+            </div>
+            <button id="restart-btn" class="restart-btn">☯️ 重新占卜</button>
+        </div>
+    </div>
+
+    <!-- html2canvas 用于生成长截图 -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="hexagrams.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
