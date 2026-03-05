@@ -56,6 +56,48 @@ body {
     color: #a08530;
 }
 
+/* 玩法流程引导 */
+.guide-steps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+    padding: 8px 14px;
+    transition: all 0.3s ease;
+}
+
+.step:hover {
+    background: rgba(212, 175, 55, 0.2);
+    border-color: #d4af37;
+}
+
+.step-icon {
+    font-size: 1.1rem;
+}
+
+.step-text {
+    font-size: 0.85rem;
+    color: #d4af37;
+    white-space: nowrap;
+}
+
+.step-arrow {
+    color: #a08530;
+    font-size: 1rem;
+    opacity: 0.6;
+}
+
 /* 占卜方式按钮 */
 .divination-options {
     display: flex;
