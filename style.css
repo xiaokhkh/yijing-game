@@ -188,23 +188,28 @@ body {
     to { opacity: 1; transform: scale(1); }
 }
 
+/* 阳爻：实线 */
 .yao-line .yang {
     width: 180px;
-    height: 15px;
+    height: 18px;
     background: #d4af37;
-    border-radius: 3px;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
 }
 
+/* 阴爻：断开的线 */
 .yao-line .yin {
     display: flex;
+    justify-content: center;
     gap: 20px;
 }
 
 .yao-line .yin span {
     width: 80px;
-    height: 15px;
+    height: 18px;
     background: #d4af37;
-    border-radius: 3px;
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
 }
 
 .yao-label {
@@ -273,7 +278,46 @@ body {
     margin-bottom: 20px;
 }
 
-.hexagram-meaning {
+/* 卦象爻线视觉显示区域 */
+.hexagram-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.hexagram-visual .yao-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 卦象爻线在结果页的样式 */
+.hexagram-visual .yang {
+    width: 160px;
+    height: 20px;
+    background: #d4af37;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+}
+
+.hexagram-visual .yin {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.hexagram-visual .yin span {
+    width: 70px;
+    height: 20px;
+    background: #d4af37;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+}
     font-size: 1rem;
     color: #d4af37;
     line-height: 1.8;

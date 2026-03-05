@@ -200,14 +200,16 @@ function renderHexagram() {
         return;
     }
     
-    // 构建爻线显示
+    // 构建爻线显示（不使用内联样式，让 CSS 控制样式）
     let linesHtml = '';
     for (let i = 0; i < 6; i++) {
         const isYang = hexagram.binary[i] === '1';
+        // 从下往上显示：i=0是初爻（最下），i=5是上爻（最上）
+        // 使用 prepend 方式构建，确保初爻在最下面
         if (isYang) {
-            linesHtml = `<div class="yao-line"><span class="yang" style="width:150px;"></span></div>` + linesHtml;
+            linesHtml = `<div class="yao-line"><span class="yang"></span></div>` + linesHtml;
         } else {
-            linesHtml = `<div class="yao-line"><div class="yin" style="justify-content:center;"><span style="width:65px;"></span><span style="width:65px;"></span></div></div>` + linesHtml;
+            linesHtml = `<div class="yao-line"><div class="yin"><span></span><span></span></div></div>` + linesHtml;
         }
     }
     
@@ -376,47 +378,69 @@ async function generateShareImage() {
     
     const hexagram = gameState.hexagram;
     
-    // 创建临时分享容器
+    // 创建临时分享容器（使用更高分辨率）
     const shareContainer = document.createElement('div');
     shareContainer.id = 'share-container';
     shareContainer.style.cssText = `
         position: absolute;
         left: -10000px;
         top: 0;
-        width: 375px;
+        width: 750px;
         background: linear-gradient(135deg, #1a0a0a 0%, #2d1b0e 50%, #1a2d0a 100%);
-        padding: 20px;
+        padding: 40px;
         font-family: 'STKaiti', 'KaiTi', 'Georgia', serif;
         box-sizing: border-box;
     `;
     
+    // 构建爻线显示（高清版本）
+    let linesHtml = '';
+    for (let i = 0; i < 6; i++) {
+        const isYang = hexagram.binary[i] === '1';
+        if (isYang) {
+            linesHtml = `<div style="display:flex;justify-content:center;margin:8px 0;">
+                <span style="width:240px;height:30px;background:#d4af37;border-radius:3px;box-shadow:0 0 15px rgba(212,175,55,0.6);"></span>
+            </div>` + linesHtml;
+        } else {
+            linesHtml = `<div style="display:flex;justify-content:center;gap:30px;margin:8px 0;">
+                <span style="width:105px;height:30px;background:#d4af37;border-radius:3px;box-shadow:0 0 15px rgba(212,175,55,0.6);"></span>
+                <span style="width:105px;height:30px;background:#d4af37;border-radius:3px;box-shadow:0 0 15px rgba(212,175,55,0.6);"></span>
+            </div>` + linesHtml;
+        }
+    }
+    
     // 标题区域
     const header = document.createElement('div');
-    header.style.cssText = 'text-align: center; padding: 20px 0; border-bottom: 1px solid rgba(212,175,55,0.3); margin-bottom: 20px;';
+    header.style.cssText = 'text-align: center; padding: 40px 0; border-bottom: 2px solid rgba(212,175,55,0.3); margin-bottom: 40px;';
     header.innerHTML = `
-        <h1 style="color: #d4af37; font-size: 24px; margin: 0;">☯️ 周易算卦 ☯️</h1>
-        <p style="color: #a08530; font-size: 14px; margin-top: 8px;">${DIVINATION_TYPES[gameState.divinationType].name} · ${new Date().toLocaleDateString('zh-CN')}</p>
+        <h1 style="color: #d4af37; font-size: 48px; margin: 0;">☯️ 周易算卦 ☯️</h1>
+        <p style="color: #a08530; font-size: 24px; margin-top: 16px;">${DIVINATION_TYPES[gameState.divinationType].name} · ${new Date().toLocaleDateString('zh-CN')}</p>
     `;
     shareContainer.appendChild(header);
     
     // 卦象卡片
     const card = document.createElement('div');
-    card.style.cssText = 'background: rgba(26,10,10,0.8); border: 2px solid #d4af37; border-radius: 15px; padding: 20px; text-align: center;';
+    card.style.cssText = 'background: rgba(26,10,10,0.8); border: 3px solid #d4af37; border-radius: 20px; padding: 40px; text-align: center;';
     card.innerHTML = `
-        <div style="font-size: 5rem; color: #ffd700; margin-bottom: 15px;">${hexagram.symbol}</div>
-        <h2 style="color: #ffd700; font-size: 2rem; margin: 0 0 10px;">${hexagram.name}卦</h2>
-        <p style="color: #a08530; font-size: 0.9rem; margin: 0 0 15px;">${hexagram.nature}</p>
-        <p style="color: #d4af37; font-size: 0.95rem; line-height: 1.6;">${hexagram.meaning}</p>
+        <div style="font-size: 8rem; color: #ffd700; margin-bottom: 20px;">${hexagram.symbol}</div>
+        <h2 style="color: #ffd700; font-size: 4rem; margin: 0 0 15px;">${hexagram.name}卦</h2>
+        <p style="color: #a08530; font-size: 1.4rem; margin: 0 0 25px;">${hexagram.nature}</p>
+        <div style="padding: 25px; background: rgba(0,0,0,0.3); border-radius: 15px; margin: 20px 0;">
+            ${linesHtml}
+        </div>
+        <p style="color: #d4af37; font-size: 1.5rem; line-height: 1.8;">${hexagram.meaning}</p>
     `;
     shareContainer.appendChild(card);
     
     // AI 解读区域
     if (!elements.aiResult.classList.contains('hidden')) {
         const aiSection = document.createElement('div');
-        aiSection.style.cssText = 'margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid #d4af37;';
+        aiSection.style.cssText = 'margin-top: 30px; padding: 25px; background: rgba(0,0,0,0.3); border-radius: 15px; border: 2px solid #d4af37;';
+        
+        // 简化 AI 结果，只保留文字
+        const aiText = elements.aiResult.innerText || elements.aiResult.textContent;
         aiSection.innerHTML = `
-            <h4 style="color: #d4af37; font-size: 16px; margin: 0 0 10px;">🔮 AI 解卦</h4>
-            <div style="color: #d4af37; font-size: 13px; line-height: 1.8;">${elements.aiResult.innerHTML}</div>
+            <h4 style="color: #d4af37; font-size: 24px; margin: 0 0 15px;">🔮 AI 解卦</h4>
+            <div style="color: #d4af37; font-size: 18px; line-height: 1.8;">${aiText}</div>
         `;
         shareContainer.appendChild(aiSection);
     }
@@ -424,13 +448,13 @@ async function generateShareImage() {
     // 底部信息
     const footer = document.createElement('div');
     footer.style.cssText = `
-        margin-top: 25px;
-        padding: 15px;
+        margin-top: 40px;
+        padding: 25px;
         text-align: center;
-        border-top: 1px solid rgba(212,175,55,0.2);
+        border-top: 2px solid rgba(212,175,55,0.2);
     `;
     footer.innerHTML = `
-        <p style="color: #666; font-size: 12px;">周易算卦 · AI Qwen2.5-7B</p>
+        <p style="color: #666; font-size: 18px;">周易算卦 · AI Qwen2.5-7B</p>
     `;
     shareContainer.appendChild(footer);
     
@@ -448,20 +472,20 @@ async function generateShareImage() {
         // 获取实际内容高度
         const contentHeight = shareContainer.scrollHeight;
         
-        // 使用 html2canvas 生成图片
+        // 使用 html2canvas 生成高清图片
         canvas = await html2canvas(shareContainer, {
             backgroundColor: '#1a0a0a',
             scale: 2,
             useCORS: true,
             allowTaint: true,
             logging: false,
-            width: 375,
+            width: 750,
             height: contentHeight,
-            windowWidth: 375,
+            windowWidth: 750,
             windowHeight: contentHeight
         });
         
-        const dataUrl = canvas.toDataURL('image/png');
+        const dataUrl = canvas.toDataURL('image/png', 1.0);
         return dataUrl;
     } finally {
         // 清理临时容器
