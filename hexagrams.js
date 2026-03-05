@@ -187,7 +187,7 @@ const HEXAGRAMS = [
         name: "泰",
         english: "Tai (Peace)",
         symbol: "☷☰",
-        binary: "000111",
+        binary: "111000",
         nature: "地天泰",
         meaning: "通达、安泰、天地相交",
         lines: [
@@ -205,7 +205,7 @@ const HEXAGRAMS = [
         name: "否",
         english: "Pi (Standstill)",
         symbol: "☰☷",
-        binary: "111000",
+        binary: "000111",
         nature: "天地否",
         meaning: "闭塞、不通、小人道长",
         lines: [

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>爻位测试</title>
+    <style>
+        body {
+            font-family: 'STKaiti', 'KaiTi', serif;
+            background: #1a0a0a;
+            color: #d4af37;
+            padding: 20px;
+        }
+        .test-case {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+        }
+        .yao-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .yao-line {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .yao-label {
+            min-width: 50px;
+            text-align: right;
+            font-size: 14px;
+        }
+        /* 阳爻：实线 */
+        .yang {
+            width: 160px;
+            height: 20px;
+            background: #d4af37;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+        /* 阴爻：断开的线 */
+        .yin {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .yin span {
+            width: 70px;
+            height: 20px;
+            background: #d4af37;
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.6);
+        }
+        .correct {
+            color: #4caf50;
+        }
+        .wrong {
+            color: #f44336;
+        }
+        table {
+            border-collapse: collapse;
+            margin: 10px 0;
+        }
+        td, th {
+            border: 1px solid #d4af37;
+            padding: 8px 15px;
+            text-align: center;
+        }
+        th {
+            background: rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>易经卦象爻位测试</h1>
+    
+    <div class="test-case">
+        <h2>艮卦测试（binary: 100100）</h2>
+        <p>预期：山山艮（☶在上下）</p>
+        <p>下卦 = 初爻、二爻、三爻 = 100 = ☶（山）</p>
+        <p>上卦 = 四爻、五爻、上爻 = 100 = ☶（山）</p>
+        
+        <table>
+            <tr>
+                <th>爻位</th>
+                <th>binary索引</th>
+                <th>值</th>
+                <th>预期</th>
+            </tr>
+            <tr><td>上爻（最上）</td><td>[5]</td><td>0</td><td>阴爻</td></tr>
+            <tr><td>五爻</td><td>[4]</td><td>0</td><td>阴爻</td></tr>
+            <tr><td>四爻</td><td>[3]</td><td>1</td><td>阳爻</td></tr>
+            <tr><td>三爻</td><td>[2]</td><td>0</td><td>阴爻</td></tr>
+            <tr><td>二爻</td><td>[1]</td><td>0</td><td>阴爻</td></tr>
+            <tr><td>初爻（最下）</td><td>[0]</td><td>1</td><td>阳爻</td></tr>
+        </table>
+        
+        <h3>当前代码渲染结果：</h3>
+        <div class="yao-container" id="gen-current"></div>
+        
+        <h3>正确的艮卦应该是：</h3>
+        <div class="yao-container">
+            <div class="yao-line"><span class="yao-label">上爻</span><div class="yin"><span></span><span></span></div></div>
+            <div class="yao-line"><span class="yao-label">五爻</span><div class="yin"><span></span><span></span></div></div>
+            <div class="yao-line"><span class="yao-label">四爻</span><span class="yang"></span></div>
+            <div class="yao-line"><span class="yao-label">三爻</span><div class="yin"><span></span><span></span></div></div>
+            <div class="yao-line"><span class="yao-label">二爻</span><div class="yin"><span></span><span></span></div></div>
+            <div class="yao-line"><span class="yao-label">初爻</span><span class="yang"></span></div>
+        </div>
+        
+        <p id="gen-result"></p>
+    </div>
+
+    <div class="test-case">
+        <h2>泰卦测试（binary: 000111）</h2>
+        <p>预期：地天泰（☷在下，☰在上）</p>
+        <p>下卦 = 初爻、二爻、三爻 = 111 = ☰（天）</p>
+        <p>上卦 = 四爻、五爻、上爻 = 000 = ☷（地）</p>
+        
+        <h3>当前代码渲染结果：</h3>
+        <div class="yao-container" id="tai-current"></div>
+        
+        <h3>正确的泰卦应该是：</h3>
+        <div class="yao-container">
+            <div class="yao-line"><span class="yao-label">上爻</span><div class="yin"><span></span><span></span></div></div>
+            <div class="yao-line"><span class="yao-label">五爻</span><div class="yin"><span></span><span></span></div></div>
+            <div class="yao-line"><span class="yao-label">四爻</span><div class="yin"><span></span><span></span></div></div>
+            <div class="yao-line"><span class="yao-label">三爻</span><span class="yang"></span></div>
+            <div class="yao-line"><span class="yao-label">二爻</span><span class="yang"></span></div>
+            <div class="yao-line"><span class="yao-label">初爻</span><span class="yang"></span></div>
+        </div>
+        
+        <p id="tai-result"></p>
+    </div>
+
+    <div class="test-case">
+        <h2>乾卦测试（binary: 111111）</h2>
+        <p>预期：六爻全阳</p>
+        <div class="yao-container" id="qian-current"></div>
+        <p id="qian-result"></p>
+    </div>
+
+    <div class="test-case">
+        <h2>坤卦测试（binary: 000000）</h2>
+        <p>预期：六爻全阴</p>
+        <div class="yao-container" id="kun-current"></div>
+        <p id="kun-result"></p>
+    </div>
+
+    <script src="hexagrams.js"></script>
+    <script>
+        // 模拟 renderHexagram 函数的逻辑
+        function renderYaoLines(binary) {
+            let linesHtml = '';
+            for (let i = 0; i < 6; i++) {
+                const isYang = binary[i] === '1';
+                const yaoNames = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+                const yaoName = yaoNames[i];
+                
+                if (isYang) {
+                    linesHtml = `<div class="yao-line"><span class="yao-label">${yaoName}</span><span class="yang"></span></div>` + linesHtml;
+                } else {
+                    linesHtml = `<div class="yao-line"><span class="yao-label">${yaoName}</span><div class="yin"><span></span><span></span></div></div>` + linesHtml;
+                }
+            }
+            return `<div class="yao-container">${linesHtml}</div>`;
+        }
+
+        // 测试艮卦
+        const gen = HEXAGRAMS.find(h => h.id === 52);
+        document.getElementById('gen-current').innerHTML = renderYaoLines(gen.binary);
+        
+        // 检查艮卦是否正确
+        // 正确的艮卦：初爻阳、二爻阴、三爻阴、四爻阳、五爻阴、上爻阴
+        const genCorrect = gen.binary[0] === '1' && gen.binary[1] === '0' && gen.binary[2] === '0' 
+                        && gen.binary[3] === '1' && gen.binary[4] === '0' && gen.binary[5] === '0';
+        document.getElementById('gen-result').innerHTML = genCorrect 
+            ? '<span class="correct">✅ 艮卦 binary 正确（但需要检查渲染顺序）</span>'
+            : '<span class="wrong">❌ 艮卦 binary 错误</span>';
+
+        // 测试泰卦
+        const tai = HEXAGRAMS.find(h => h.id === 11);
+        document.getElementById('tai-current').innerHTML = renderYaoLines(tai.binary);
+        
+        const taiCorrect = tai.binary === '000111';
+        document.getElementById('tai-result').innerHTML = tai.correct 
+            ? '<span class="correct">✅ 泰卦 binary 正确</span>'
+            : '<span class="wrong">❌ 泰卦 binary: ' + tai.binary + ' (应为 000111)</span>';
+
+        // 测试乾卦
+        const qian = HEXAGRAMS.find(h => h.id === 1);
+        document.getElementById('qian-current').innerHTML = renderYaoLines(qian.binary);
+        document.getElementById('qian-result').innerHTML = qian.binary === '111111'
+            ? '<span class="correct">✅ 乾卦正确</span>'
+            : '<span class="wrong">❌ 乾卦错误</span>';
+
+        // 测试坤卦
+        const kun = HEXAGRAMS.find(h => h.id === 2);
+        document.getElementById('kun-current').innerHTML = renderYaoLines(kun.binary);
+        document.getElementById('kun-result').innerHTML = kun.binary === '000000'
+            ? '<span class="correct">✅ 坤卦正确</span>'
+            : '<span class="wrong">❌ 坤卦错误</span>';
+    </script>
+</body>
+</html>

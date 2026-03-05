@@ -294,6 +294,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 15px;
+}
+
+.hexagram-visual .yao-label {
+    font-size: 0.9rem;
+    color: #a08530;
+    min-width: 50px;
+    text-align: right;
 }
 
 /* 卦象爻线在结果页的样式 */

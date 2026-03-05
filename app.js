@@ -161,33 +161,33 @@ function matchHexagram() {
     const yao = gameState.drawnYao;
     
     if (gameState.divinationType === 'single') {
-        // 单卦：随机选择一卦
+        // 单卦模式：演1次，但1爻无法组成卦象，所以随机选择
+        // 这是设计如此：快速随机抽一卦
         const randomIndex = Math.floor(Math.random() * HEXAGRAMS.length);
         gameState.hexagram = HEXAGRAMS[randomIndex];
     } else if (gameState.divinationType === 'trigram') {
-        // 三爻卦（八卦）：匹配八卦
+        // 三爻卦（八卦）：演3次，匹配八卦，然后找对应的六十四卦
         const binary = yao.join('');
         const trigram = TRIGRAMS.find(t => t.binary === binary);
         
         if (trigram) {
-            // 找到对应的六十四卦（例如：乾卦对应乾为天）
-            const hexagramBinary = binary + binary; // 重卦
+            // 找到对应的六十四卦（重卦：上卦和下卦相同）
+            const hexagramBinary = binary + binary;
             gameState.hexagram = HEXAGRAMS.find(h => h.binary === hexagramBinary) || HEXAGRAMS[0];
         } else {
             gameState.hexagram = HEXAGRAMS[0];
         }
     } else if (gameState.divinationType === 'hexagram') {
-        // 六爻卦：匹配六十四卦
+        // 六爻卦：演6次，直接匹配六十四卦
         const binary = yao.join('');
-        const hexagram = HEXAGRAMS.find(h => h.binary === binary);
+        let hexagram = HEXAGRAMS.find(h => h.binary === binary);
         
-        if (hexagram) {
-            gameState.hexagram = hexagram;
-        } else {
-            // 如果没有精确匹配，随机选择
+        if (!hexagram) {
+            // 理论上不会发生，因为所有64种组合都有
             const randomIndex = Math.floor(Math.random() * HEXAGRAMS.length);
-            gameState.hexagram = HEXAGRAMS[randomIndex];
+            hexagram = HEXAGRAMS[randomIndex];
         }
+        gameState.hexagram = hexagram;
     }
 }
 
@@ -200,16 +200,19 @@ function renderHexagram() {
         return;
     }
     
-    // 构建爻线显示（不使用内联样式，让 CSS 控制样式）
+    // 构建爻线显示（从下往上：初爻在最下，上爻在最上）
     let linesHtml = '';
+    const yaoNames = ['初爻', '二爻', '三爻', '四爻', '五爻', '上爻'];
+    
     for (let i = 0; i < 6; i++) {
         const isYang = hexagram.binary[i] === '1';
-        // 从下往上显示：i=0是初爻（最下），i=5是上爻（最上）
+        const yaoName = yaoNames[i];
+        
         // 使用 prepend 方式构建，确保初爻在最下面
         if (isYang) {
-            linesHtml = `<div class="yao-line"><span class="yang"></span></div>` + linesHtml;
+            linesHtml = `<div class="yao-line"><span class="yao-label">${yaoName}</span><span class="yang"></span></div>` + linesHtml;
         } else {
-            linesHtml = `<div class="yao-line"><div class="yin"><span></span><span></span></div></div>` + linesHtml;
+            linesHtml = `<div class="yao-line"><span class="yao-label">${yaoName}</span><div class="yin"><span></span><span></span></div></div>` + linesHtml;
         }
     }
     
